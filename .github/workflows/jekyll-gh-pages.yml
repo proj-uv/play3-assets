@@ -22,7 +22,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # 형식 검사(JSON/CSV/HTML)가 통과해야 빌드와 배포가 진행된다
+  # 형식 검사(JSON/CSV/HTML/index)가 통과해야 빌드와 배포가 진행된다
   format-check:
     uses: ./.github/workflows/format-check.yml
 

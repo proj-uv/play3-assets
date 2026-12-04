@@ -8,12 +8,14 @@ on:
       - "**/*.csv"
       - "**/*.html"
       - "tools/check_html.py"
+      - "tools/check_index.py"
   pull_request:
     paths:
       - "**/*.json"
       - "**/*.csv"
       - "**/*.html"
       - "tools/check_html.py"
+      - "tools/check_index.py"
   workflow_dispatch:
   # 다른 워크플로(jekyll-gh-pages.yml 등)에서 호출해 배포 게이트로 사용
   workflow_call:
@@ -103,3 +105,7 @@ jobs:
 
       - name: Check HTML syntax
         run: python3 tools/check_html.py
+
+      # GitHub Pages는 디렉터리에 index.html/index.json 이 없으면 404를 반환한다
+      - name: Check directory index files
+        run: python3 tools/check_index.py
