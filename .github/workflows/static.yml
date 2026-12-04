@@ -22,8 +22,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # 형식 검사(JSON/CSV/HTML)가 통과해야 배포가 진행된다
+  format-check:
+    uses: ./.github/workflows/format-check.yml
+
   # Single deploy job since we're just deploying
   deploy:
+    needs: format-check
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
