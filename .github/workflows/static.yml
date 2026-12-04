@@ -22,22 +22,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # 형식 검사(JSON/CSV/HTML)가 통과해야 배포가 진행된다
+  format-check:
+    uses: ./.github/workflows/format-check.yml
+
   # Single deploy job since we're just deploying
   deploy:
+    needs: format-check
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           # Upload entire repository
           path: '.'
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
